@@ -1,0 +1,21 @@
+class Solution:
+    def insertionSortList(self, head):
+
+        if head is None:
+            return head
+
+        dummy = ListNode(0)
+
+        while head:
+            temp = head
+            head = head.next
+
+            prev = dummy
+
+            while prev.next and prev.next.val < temp.val:
+                prev = prev.next
+
+            temp.next = prev.next
+            prev.next = temp
+
+        return dummy.next
