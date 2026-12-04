@@ -1,0 +1,19 @@
+class Solution:
+    def rearrangeArray(self, nums):
+        ans = []
+
+        while len(nums) > 0:
+            nums.sort()
+
+            temp = []
+
+            for i in nums:
+                if i not in temp:
+                    temp.append(i)
+
+            ans.extend(temp)
+
+            for i in temp:
+                nums.remove(i)
+
+        return ans
