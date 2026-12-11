@@ -1,0 +1,20 @@
+
+class Solution:
+    def mergeKLists(self, lists):
+        arr = []
+
+        for head in lists:
+            while head:
+                arr.append(head.val)
+                head = head.next
+
+        arr.sort()
+
+        dummy = ListNode(0)
+        temp = dummy
+
+        for x in arr:
+            temp.next = ListNode(x)
+            temp = temp.next
+
+        return dummy.next
