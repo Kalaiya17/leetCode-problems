@@ -1,0 +1,27 @@
+class Solution:
+    def reverseKGroup(self, head, k):
+
+        curr = head
+        count = 0
+
+        while curr and count < k:
+            curr = curr.next
+            count += 1
+
+        if count < k:
+            return head
+
+        
+        prev = None
+        curr = head
+
+        for i in range(k):
+            nextnode = curr.next
+            curr.next = prev
+            prev = curr
+            curr = nextnode
+
+       
+        head.next = self.reverseKGroup(curr, k)
+
+        return prev
