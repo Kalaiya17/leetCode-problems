@@ -1,0 +1,12 @@
+
+from itertools import permutations
+
+class Solution(object):
+    def permute(self, nums):
+
+        result = []
+
+        for i in permutations(nums):
+            result.append(list(i))
+
+        return result
